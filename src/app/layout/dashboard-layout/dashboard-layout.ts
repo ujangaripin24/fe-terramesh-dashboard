@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeadComponent } from '../../components/head-component/head-component';
 import { SidebarComponent } from '../../components/sidebar-component/sidebar-component';
@@ -9,4 +9,11 @@ import { SidebarComponent } from '../../components/sidebar-component/sidebar-com
   styleUrl: './dashboard-layout.css',
   templateUrl: './dashboard-layout.html',
 })
-export class DashboardLayout { }
+export class DashboardLayout {
+  isSidebarHidden = signal(false);
+
+  onToggleSidebar() {
+    this.isSidebarHidden.update((hidden) => !hidden);
+    console.log('layout toggle: ', this.isSidebarHidden());
+  }
+}

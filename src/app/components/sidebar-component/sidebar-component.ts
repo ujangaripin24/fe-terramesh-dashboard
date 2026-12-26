@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,12 @@ import { Component } from '@angular/core';
   styleUrl: './sidebar-component.css',
   templateUrl: './sidebar-component.html',
 })
-export class SidebarComponent {}
+export class SidebarComponent {
+  isHidden = input<boolean>(false);
+
+  constructor() {
+    effect(() => {
+      console.log('sidebar state : ', this.isHidden());
+    })
+  }
+}

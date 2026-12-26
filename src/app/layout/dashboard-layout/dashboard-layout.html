@@ -1,6 +1,6 @@
 <div class="layout-wrapper">
-    <app-head-component class="header" />
-    <app-sidebar-component class="sidebar" />
+    <app-head-component class="header" (toggleSidebar)="onToggleSidebar()" />
+    <app-sidebar-component class="sidebar" [isHidden]="isSidebarHidden()" />
 
     <main class="main-content">
         <router-outlet />
