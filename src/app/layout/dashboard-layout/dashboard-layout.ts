@@ -10,7 +10,9 @@ import { SidebarComponent } from '../../components/sidebar-component/sidebar-com
   templateUrl: './dashboard-layout.html',
 })
 export class DashboardLayout {
-  isSidebarHidden = signal(false);
+  isSidebarHidden = signal(
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
 
   onToggleSidebar() {
     this.isSidebarHidden.update((hidden) => !hidden);

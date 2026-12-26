@@ -12,6 +12,11 @@
     grid-template-areas:
         "sidebar header"
         "sidebar main";
+    transition: grid-template-columns 0.25s ease;
+}
+
+.layout-wrapper.sidebar-hidden {
+    grid-template-columns: 0px 1fr;
 }
 
 .header {
@@ -34,13 +39,21 @@
     background-color: #1e293b;
     color: #ffffff;
     overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.layout-wrapper.sidebar-hidden .sidebar {
+    visibility: hidden;
+}
+
+.sidebar-backdrop {
+    display: none;
 }
 
 .main-content {
     grid-area: main;
     padding: 24px;
     background-color: #f8fafc;
-
     display: flex;
     flex-direction: column;
 }
@@ -53,17 +66,41 @@
 @media (max-width: 768px) {
     .layout-wrapper {
         grid-template-columns: 1fr;
-        grid-template-rows: 60px auto 1fr;
+        grid-template-rows: 60px 1fr;
         grid-template-areas:
             "header"
-            "sidebar"
             "main";
     }
 
+    .layout-wrapper.sidebar-hidden {
+        grid-template-columns: 1fr;
+    }
+
     .sidebar {
-        position: static;
-        height: auto;
-        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        height: 100vh;
+        z-index: 50;
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .layout-wrapper.sidebar-hidden .sidebar {
+        transform: translateX(-100%);
+        visibility: hidden;
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.5);
+        z-index: 40;
     }
 
     .main-content {
