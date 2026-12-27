@@ -1,5 +1,32 @@
-<div>
-  <div>
-    <button-component size="s" color="danger" (click)="hiddenSidebar()">Hidden Sidebar</button-component>
+<div class="main-head">
+  <div class="main-toggle-button">
+    <button-component size="s" color="danger" (click)="onToggleClick()">
+      @if (isHiddenSidebar()) {
+      <p>X</p>
+      } @else {
+      <p>B</p>
+      }
+    </button-component>
+
+    <a href="/dashboard" class="main-link-direction">
+      <div class="main-title">T</div>
+      <div class="main-title-div">
+        <span class="main-brand-title">TerraMesh</span>
+        <span class="main-brand-badge">Dashboard</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="main-profile">
+    <button-component color="primary" size="s" (click)="onProfileClick()">
+      User001
+    </button-component>
+    @if (isHiddenProfile()) {
+    <div class="main-profile-menu">
+      <div>1</div>
+      <div>2</div>
+      <div>3</div>
+    </div>
+    }
   </div>
 </div>

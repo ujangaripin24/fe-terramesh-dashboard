@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, output, signal } from '@angular/core';
 import { ButtonComponent } from '../button-component/button-component';
 
 @Component({
@@ -8,9 +8,21 @@ import { ButtonComponent } from '../button-component/button-component';
   templateUrl: './head-component.html',
 })
 export class HeadComponent {
+  isHiddenSidebar = signal(false);
+  isHiddenProfile = signal(false);
   toggleSidebar = output<void>();
+  toggleProfile = output<void>();
 
-  hiddenSidebar() {
+  onToggleClick() {
+    this.isHiddenSidebar.update((val) => !val);
     this.toggleSidebar.emit();
   }
+
+  onProfileClick() {
+    this.isHiddenProfile.update((val) => !val);
+    this.toggleProfile.emit();
+    console.log(this.isHiddenProfile())
+  }
+
+  constructor() { }
 }
