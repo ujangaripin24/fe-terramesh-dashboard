@@ -25,8 +25,23 @@
     <div class="main-profile-menu">
       <div class="main-profile-direction">Profile</div>
       <div class="main-profile-direction">Settings</div>
-      <div class="main-profile-direction">Logout</div>
+      <div class="main-profile-direction" (click)="onToggleExit()">Logout</div>
     </div>
     }
   </div>
 </div>
+
+<modal-component [isOpen]="isHiddenConfirmExit()" title="Anda Yakin?" size="sm" (closeModal)="onToggleExit()">
+  <div modal-body>
+    Apakah anda yakin ingin keluar?
+  </div>
+
+  <div modal-footer class="head-footer">
+    <button-component class="" size="s" color="primary" (click)="onToggleExit()">
+      Batal
+    </button-component>
+    <button-component class="" size="s" color="danger" (click)="onConfirmLogout()">
+      Ya, Keluar
+    </button-component>
+  </div>
+</modal-component>

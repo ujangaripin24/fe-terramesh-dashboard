@@ -1,8 +1,9 @@
 import { Component, output, signal } from '@angular/core';
 import { ButtonComponent } from '../button-component/button-component';
+import { ModalComponent } from '../modal-component/modal-component';
 
 @Component({
-  imports: [ButtonComponent],
+  imports: [ButtonComponent, ModalComponent],
   selector: 'app-head-component',
   styleUrl: './head-component.css',
   templateUrl: './head-component.html',
@@ -10,8 +11,10 @@ import { ButtonComponent } from '../button-component/button-component';
 export class HeadComponent {
   isHiddenSidebar = signal(false);
   isHiddenProfile = signal(false);
+  isHiddenConfirmExit = signal(false);
   toggleSidebar = output<void>();
   toggleProfile = output<void>();
+  toggleCinfirmExit = output<void>();
 
   onToggleClick() {
     this.isHiddenSidebar.update((val) => !val);
@@ -22,6 +25,16 @@ export class HeadComponent {
     this.isHiddenProfile.update((val) => !val);
     this.toggleProfile.emit();
     console.log(this.isHiddenProfile())
+  }
+
+  onToggleExit() {
+    this.isHiddenConfirmExit.update((val) => !val);
+    this.toggleCinfirmExit.emit();
+    console.log(this.isHiddenConfirmExit())
+  }
+
+  onConfirmLogout() {
+    console.log("Keluar")
   }
 
   constructor() { }
