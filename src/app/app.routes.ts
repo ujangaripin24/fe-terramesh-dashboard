@@ -12,10 +12,12 @@ import { RegisterPage } from './pages/register-page/register-page';
 export const routes: Routes = [
     {
         path: 'login',
+        title: 'Halaman Login',
         component: LoginPage
     },
     {
         path: 'register',
+        title: 'Halaman Register',
         component: RegisterPage
     },
     {
@@ -24,10 +26,12 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
+                title: 'Halaman Home',
                 component: HomePage
             },
             {
                 path: 'about',
+                title: 'Halaman About',
                 component: AboutPage
             }
         ]
@@ -38,14 +42,17 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
+                title: 'Halaman Dashboard',
                 component: DashboardPage
             },
             {
                 path: 'map',
+                title: 'Halaman Peta',
                 component: MapPage
             },
             {
                 path: 'profile',
+                title: 'Halaman Profile',
                 component: ProfilePage
             }
         ]

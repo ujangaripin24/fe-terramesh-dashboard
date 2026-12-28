@@ -1,11 +1,11 @@
 <div class="layout-wrapper" [class.sidebar-hidden]="isSidebarHidden()">
-    <app-head-component class="header" (toggleSidebar)="onToggleSidebar()" />
+    <app-head-component (toggleSidebar)="onToggleSidebar()" />
 
     @if (!isSidebarHidden()) {
     <div class="sidebar-backdrop" (click)="onToggleSidebar()"></div>
     }
 
-    <app-sidebar-component class="sidebar" [isHidden]="isSidebarHidden()" />
+    <app-sidebar-component [isHidden]="isSidebarHidden()" />
 
     <main class="main-content">
         <router-outlet />

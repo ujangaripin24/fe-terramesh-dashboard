@@ -1,0 +1,40 @@
+:host {
+    display: block;
+    grid-area: sidebar;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background-color: #1e293b;
+    color: #ffffff;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+:host(.sidebar-hidden) {
+    visibility: hidden;
+}
+
+.sidebar {
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+    :host {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        height: 100vh;
+        z-index: 50;
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    :host(.sidebar-hidden) {
+        transform: translateX(-100%);
+        visibility: hidden;
+    }
+}
