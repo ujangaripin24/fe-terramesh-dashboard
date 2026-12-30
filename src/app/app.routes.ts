@@ -8,12 +8,14 @@ import { MapPage } from './pages/dashboard-page/map-page/map-page';
 import { ProfilePage } from './pages/dashboard-page/profile-page/profile-page';
 import { LoginPage } from './pages/login-page/login-page';
 import { RegisterPage } from './pages/register-page/register-page';
+import { authGuard, guestGuard } from './middleware/auth-guard';
 
 export const routes: Routes = [
     {
         path: 'login',
         title: 'Halaman Login',
-        component: LoginPage
+        component: LoginPage,
+        canActivate: [guestGuard]
     },
     {
         path: 'register',
@@ -39,6 +41,7 @@ export const routes: Routes = [
     {
         path: 'dashboard',
         component: DashboardLayout,
+        canActivate: [authGuard],
         children: [
             {
                 path: '',

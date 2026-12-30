@@ -1,6 +1,7 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { ButtonComponent } from '../button-component/button-component';
 import { ModalComponent } from '../modal-component/modal-component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [ButtonComponent, ModalComponent],
@@ -9,6 +10,9 @@ import { ModalComponent } from '../modal-component/modal-component';
   templateUrl: './head-component.html',
 })
 export class HeadComponent {
+  private readonly authService = inject(AuthService);
+
+  protected readonly currentUser = this.authService.currentUser;
   isHiddenSidebar = signal(false);
   isHiddenProfile = signal(false);
   isHiddenConfirmExit = signal(false);
@@ -34,7 +38,9 @@ export class HeadComponent {
   }
 
   onConfirmLogout() {
-    console.log("Keluar")
+    this.isHiddenConfirmExit.set(false);
+    this.isHiddenProfile.set(false);
+    this.authService.logout().subscribe();
   }
 
   constructor() { }
