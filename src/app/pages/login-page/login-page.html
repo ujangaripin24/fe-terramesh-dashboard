@@ -1,3 +1,89 @@
 <div class="main-page">
-    <p>login-page works!</p>
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-brand">
+        <div class="login-logo">T</div>
+        <div class="login-brand-text">
+          <span class="login-brand-title">TerraMesh</span>
+          <span class="login-brand-badge">Dashboard</span>
+        </div>
+      </div>
+      <h1 class="login-heading">Masuk ke Akun</h1>
+      <p class="login-subheading">Masukkan email dan password Anda untuk melanjutkan.</p>
+    </div>
+
+    @if (authNotice(); as notice) {
+    <div
+      class="login-alert"
+      [class.login-alert-error]="notice.type === 'error'"
+      [class.login-alert-success]="notice.type === 'success'"
+      [class.login-alert-info]="notice.type === 'info'"
+      role="alert"
+    >
+      {{ notice.message }}
+    </div>
+    }
+
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="form-input"
+          placeholder="nama@email.com"
+          autocomplete="email"
+        />
+        @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+        <span class="form-error">
+          @if (loginForm.controls.email.hasError('required')) {
+          Email wajib diisi
+          } @else {
+          Format email tidak valid
+          }
+        </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="password-wrapper">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            class="form-input password-input"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+          >
+            {{ showPassword() ? 'Sembunyikan' : 'Lihat' }}
+          </button>
+        </div>
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+        <span class="form-error">Password wajib diisi</span>
+        }
+      </div>
+
+      <div class="login-actions">
+        <button-component
+          type="submit"
+          color="primary"
+          size="m"
+          [disabled]="isLoading()"
+        >
+          {{ isLoading() ? 'Memproses...' : 'Login' }}
+        </button-component>
+      </div>
+    </form>
+
+    <div class="login-footer">
+      <a routerLink="/" class="login-back-link">← Kembali ke Home</a>
+    </div>
+  </div>
 </div>

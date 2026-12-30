@@ -19,7 +19,7 @@
 
   <div class="main-profile">
     <button-component color="primary" size="s" (click)="onProfileClick()">
-      User001
+      {{ currentUser()?.username ?? 'User' }}
     </button-component>
     @if (isHiddenProfile()) {
     <div class="main-profile-menu">
