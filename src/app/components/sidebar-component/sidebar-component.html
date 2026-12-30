@@ -1,6 +1,37 @@
-<div class="sidebar">
-    <div>
-        <button>Hidden</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <span class="brand-badge">TM</span>
+      <span class="brand-title">DASHBOARD</span>
     </div>
-    <p>sidebar-component works!</p>
-</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon"><fa-icon [icon]="'house'" class="w-4 h-4" /></span>
+      <span>Home</span>
+    </a>
+
+    <a routerLink="/dashboard/analytics" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon"><fa-icon [icon]="'chart-line'" class="w-4 h-4" /></span>
+      <span>Analytics</span>
+    </a>
+
+    <a routerLink="/dashboard/map" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon"><fa-icon [icon]="'map'" class="w-4 h-4" /></span>
+      <span>Map</span>
+    </a>
+
+    <a routerLink="/dashboard/profile" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon"><fa-icon [icon]="'user'" class="w-4 h-4" /></span>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a routerLink="/dashboard/settings" routerLinkActive="active" class="nav-item nav-settings">
+      <span class="nav-icon"><fa-icon [icon]="'gear'" class="w-4 h-4" /></span>
+      <span>Settings</span>
+    </a>
+  </div>
+</aside>
