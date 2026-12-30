@@ -1,5 +1,5 @@
 <div class="main-page">
-  <div class="login-card">
+  <card-component>
     <div class="login-header">
       <div class="login-brand">
         <div class="login-logo">T</div>
@@ -13,13 +13,9 @@
     </div>
 
     @if (authNotice(); as notice) {
-    <div
-      class="login-alert"
-      [class.login-alert-error]="notice.type === 'error'"
-      [class.login-alert-success]="notice.type === 'success'"
-      [class.login-alert-info]="notice.type === 'info'"
-      role="alert"
-    >
+    <div class="login-alert" [class.login-alert-error]="notice.type === 'error'"
+      [class.login-alert-success]="notice.type === 'success'" [class.login-alert-info]="notice.type === 'info'"
+      role="alert">
       {{ notice.message }}
     </div>
     }
@@ -27,14 +23,8 @@
     <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <div class="form-group">
         <label class="form-label" for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          class="form-input"
-          placeholder="nama@email.com"
-          autocomplete="email"
-        />
+        <input id="email" type="email" formControlName="email" class="form-input" placeholder="nama@email.com"
+          autocomplete="email" />
         @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
         <span class="form-error">
           @if (loginForm.controls.email.hasError('required')) {
@@ -49,19 +39,9 @@
       <div class="form-group">
         <label class="form-label" for="password">Password</label>
         <div class="password-wrapper">
-          <input
-            id="password"
-            [type]="showPassword() ? 'text' : 'password'"
-            formControlName="password"
-            class="form-input password-input"
-            placeholder="Masukkan password"
-            autocomplete="current-password"
-          />
-          <button
-            type="button"
-            class="password-toggle"
-            (click)="togglePasswordVisibility()"
-          >
+          <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+            class="form-input password-input" placeholder="Masukkan password" autocomplete="current-password" />
+          <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
             {{ showPassword() ? 'Sembunyikan' : 'Lihat' }}
           </button>
         </div>
@@ -71,12 +51,7 @@
       </div>
 
       <div class="login-actions">
-        <button-component
-          type="submit"
-          color="primary"
-          size="m"
-          [disabled]="isLoading()"
-        >
+        <button-component type="submit" color="primary" size="m" [disabled]="isLoading()">
           {{ isLoading() ? 'Memproses...' : 'Login' }}
         </button-component>
       </div>
@@ -85,5 +60,5 @@
     <div class="login-footer">
       <a routerLink="/" class="login-back-link">← Kembali ke Home</a>
     </div>
-  </div>
+  </card-component>
 </div>

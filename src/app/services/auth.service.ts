@@ -168,11 +168,6 @@ export class AuthService {
     return this.refreshInFlight$;
   }
 
-  /**
-   * Dipanggil oleh authGuard sebelum masuk ke /dashboard.
-   * Menampilkan splash screen, refresh access token jika belum ada di memory,
-   * lalu memverifikasi sesi ke endpoint /profile.
-   */
   verifySessionForProtectedRoute(): Observable<boolean> {
     this._isCheckingAuth.set(true);
 
@@ -199,10 +194,6 @@ export class AuthService {
     );
   }
 
-  /**
-   * Dipanggil oleh guestGuard di halaman /login.
-   * Jika user sudah punya sesi aktif (atau cookie refresh masih valid), arahkan ke /dashboard.
-   */
   checkSessionForGuestRoute(): Observable<boolean> {
     if (this.isAuthenticated()) {
       return of(true);

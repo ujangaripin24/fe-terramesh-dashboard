@@ -1,1 +1,7 @@
-<p>profile-page works!</p>
+@if (profileData(); as user) {
+<card-component>
+    <h2>{{user.email}}</h2>
+    <h2>{{user.username}}</h2>
+    <h2>{{user.role}}</h2>
+</card-component>
+}

@@ -19,11 +19,11 @@
 
   <div class="main-profile">
     <button-component color="primary" size="s" (click)="onProfileClick()">
-      {{ currentUser()?.username ?? 'User' }}
+      {{ currentUser()?.username}}
     </button-component>
     @if (isHiddenProfile()) {
     <div class="main-profile-menu">
-      <div class="main-profile-direction">Profile</div>
+      <div class="main-profile-direction" (click)="handleProfile()">Profile</div>
       <div class="main-profile-direction">Settings</div>
       <div class="main-profile-direction" (click)="onToggleExit()">Logout</div>
     </div>

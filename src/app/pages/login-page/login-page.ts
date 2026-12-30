@@ -4,9 +4,10 @@ import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ButtonComponent } from '../../components/button-component/button-component';
 import { AuthService } from '../../services/auth.service';
+import { CardComponent } from '../../components/card-component/card-component';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, ButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, ButtonComponent, CardComponent],
   selector: 'app-login-page',
   styleUrl: './login-page.css',
   templateUrl: './login-page.html',

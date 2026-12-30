@@ -2,6 +2,7 @@ import { Component, inject, output, signal } from '@angular/core';
 import { ButtonComponent } from '../button-component/button-component';
 import { ModalComponent } from '../modal-component/modal-component';
 import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ButtonComponent, ModalComponent],
@@ -11,6 +12,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class HeadComponent {
   private readonly authService = inject(AuthService);
+  private router = inject(Router)
 
   protected readonly currentUser = this.authService.currentUser;
   isHiddenSidebar = signal(false);
@@ -35,6 +37,11 @@ export class HeadComponent {
     this.isHiddenConfirmExit.update((val) => !val);
     this.toggleCinfirmExit.emit();
     console.log(this.isHiddenConfirmExit())
+  }
+
+  handleProfile() {
+    this.router.navigate(["dashboard/profile"]);
+    console.log("profile page")
   }
 
   onConfirmLogout() {
